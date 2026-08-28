@@ -1,3 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coway Authorized Sales Agent</title>
+  <style id="responsive-foundation">
+    html,
+    body {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: #f5f5f7;
+    }
+
+    #coway-combined-homepage {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    #coway-product-slider {
+      border-radius: 0;
+    }
+
+    @media (max-width: 760px) {
+      #coway-product-slider {
+        min-height: max(760px, 100svh);
+        border-radius: 0;
+      }
+
+      #coway-product-slider .slider-nav {
+        width: 100%;
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      #coway-product-slider .slider-copy {
+        width: min(100% - 32px, 980px);
+      }
+
+      #coway-product-slider .slider-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      #coway-product-slider .slider-primary,
+      #coway-product-slider .slider-secondary,
+      #coway-product-slider .slider-offer {
+        min-height: 44px;
+      }
+
+      #coway-product-slider .arrow {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
 <div id="coway-combined-homepage" aria-label="Coway sales homepage preview">
   <style>
     #coway-combined-homepage {
@@ -1884,3 +1946,31 @@
 </footer>
 
 </div>
+<style id="responsive-mobile-overrides">
+  @media (max-width: 760px) {
+    #coway-product-slider .sales-cta {
+      min-height: 44px;
+    }
+
+    #coway-product-slider .arrow {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    #coway-category-showcase .tile-actions a {
+      min-height: 44px;
+    }
+
+    #coway-lifestyle-slider .lifestyle-cta {
+      min-height: 44px;
+    }
+
+    #coway-lifestyle-slider .lifestyle-arrow,
+    #coway-lifestyle-slider .lifestyle-pause {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+</style>
+</body>
+</html>
