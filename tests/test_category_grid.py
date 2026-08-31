@@ -6,6 +6,17 @@ HTML = (Path(__file__).parents[1] / 'index.html').read_text(encoding='utf-8')
 
 
 class CategoryGridTests(unittest.TestCase):
+    def test_commitment_link_removed_but_trust_section_preserved(self):
+        self.assertIsNone(re.search(r'<a\b[^>]*class="trust-link"', HTML))
+        self.assertIn('id="coway-brand-trust"', HTML)
+        self.assertIn('id="authorized-agent"', HTML)
+
+    def test_category_section_has_ice_blue_surface_and_layered_depth(self):
+        block = re.search(r'<style id="compact-category-grid">(.*?)</style>', HTML, re.S)
+        css = block.group(1)
+        self.assertRegex(css, r'#coway-category-showcase\s*\{[^}]*background:.*?linear-gradient')
+        self.assertRegex(css, r'\.category-tile\s*\{[^}]*box-shadow:[^;]*inset[^;]*rgba\(29, 65, 88')
+
     def test_all_eight_products_have_a_contained_visual_row(self):
         section = HTML.split('<section id="coway-category-showcase"', 1)[1].split('</section>', 1)[0]
         self.assertEqual(section.count('class="tile-visual"'), 8)
