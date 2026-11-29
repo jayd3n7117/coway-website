@@ -1,0 +1,30 @@
+/* Shared local promotion enquiries; no discount is applied automatically.
+   One campaign surface, with separate grid areas protecting all poster objects. */
+.offers-section{padding-block:36px 56px;scroll-margin-top:24px}
+.offers-heading{max-width:700px;margin-bottom:28px}
+.offer-kicker{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:12px}
+.offers-heading h2{font:700 clamp(32px,3.3vw,46px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin-bottom:14px}
+.offers-heading>p:last-child{font-size:17px;margin-bottom:0}
+.voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.voucher{--voucher-surface:#eef7ff;--voucher-text:#102c49;--voucher-muted:#405d78;border:1px solid #d7e5f1;border-radius:24px;background:linear-gradient(150deg,var(--voucher-surface) 55%,#fbfdff);color:var(--voucher-text);overflow:hidden;box-shadow:0 18px 40px -26px #275b8780,inset 0 1px 0 #ffffff;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"poster" "copy" "redeem";grid-template-rows:auto 1fr auto}
+.voucher-bundle{--voucher-surface:#f0f3ff}
+/* Only the bottom 3% of the decorative floor fades into the light surface.
+   No copy is overlaid on either original poster. Both reserve the same frame. */
+.voucher-poster{grid-area:poster;width:100%;aspect-ratio:865/454;align-self:start;background-color:#080b32;background-image:url("assets/anniversary-poster.png");background-position:center;background-size:contain;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000 97%,transparent);mask-image:linear-gradient(#000 97%,transparent)}
+.voucher-bundle .voucher-poster{background-image:url("assets/mix-match-poster.png")}
+.voucher-main{grid-area:copy;padding:26px 28px 0;background:transparent;min-width:0}
+.voucher-label{font-size:16px;font-weight:650;color:#006bae;margin-bottom:12px}
+.voucher h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;color:var(--voucher-text);font:750 clamp(52px,4.5vw,64px)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.065em;margin-bottom:14px}
+.voucher-currency{font-size:24px;letter-spacing:-.035em}
+.voucher-unit{font-size:18px;font-weight:500;letter-spacing:-.025em;color:var(--voucher-muted)}
+.voucher-main>p:last-child{font-size:16px;line-height:1.6;color:var(--voucher-muted);max-width:440px;margin-bottom:0}
+.voucher-redeem{grid-area:redeem;padding:16px 28px 28px;background:transparent;min-width:0}
+.voucher-redeem p{font-size:13px;line-height:1.6;color:var(--voucher-muted);max-width:440px;min-height:42px;margin-bottom:20px}
+.voucher-redeem .button{gap:9px;font-size:14px;white-space:nowrap;min-height:48px;box-shadow:none}
+.voucher-redeem .button.primary{background:#0067b9;color:#fff;border:1px solid #0067b9}
+.voucher-redeem .button.primary:hover{background:#005494;border-color:#005494;color:#fff}
+.voucher-redeem .button:focus-visible{outline:3px solid #0067b9;outline-offset:5px}
+.voucher-fineprint{font-size:12px;line-height:1.7;max-width:1000px;margin:20px 0 0}
+.model-offers-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;color:var(--blue);font-size:12px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){.offers-section{padding-block:28px 40px}.voucher-grid{grid-template-columns:minmax(0,1fr);gap:20px}.voucher-main{padding:22px 24px 0}.voucher-redeem{padding:16px 24px 28px}.voucher h3{font-size:60px}.voucher-redeem p{max-width:100%;min-height:0;margin-bottom:20px}.offers-heading>p:last-child{font-size:16px}}
+@media(max-width:359px){.voucher-main{padding:20px 20px 0}.voucher-redeem{padding:16px 20px 24px}.voucher-redeem .button{width:100%;padding-inline:12px;font-size:13px}.voucher h3{font-size:56px}.voucher-currency{font-size:20px}}

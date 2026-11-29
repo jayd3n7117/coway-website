@@ -1,0 +1,243 @@
+[
+  {
+    "id": "iconice",
+    "name": "Icon Ice",
+    "sku": "CHPI-7410N",
+    "format": "tabletop",
+    "price": 139,
+    "ice": true,
+    "isNew": true,
+    "description": "Everyday ice, ready at your countertop.",
+    "temperature": "Hot, cold, ambient & ice",
+    "features": [
+      "1.1 kg ice capacity",
+      "Large and small ice"
+    ],
+    "dimensions": "240 × 488 × 465 mm",
+    "weight": "17.4 kg",
+    "image": "assets/water-purifiers/iconice/icon-ice-card.png",
+    "detail": "model.html?model=iconice",
+    "terms": "Current rental plans available. Confirm full terms.",
+    "source": "https://www.coway.com.my/products/water-purifier/iconice"
+  },
+  {
+    "id": "villaem3",
+    "name": "Villaem III",
+    "sku": "CHP-7320L",
+    "format": "tabletop",
+    "price": 74,
+    "ice": false,
+    "description": "For busy kitchens and bigger families.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "48 temperature / volume combinations",
+      "11.4L total tank capacity"
+    ],
+    "dimensions": "310 × 523 × 520 mm",
+    "weight": "22.2 kg",
+    "image": "assets/villaem3.png",
+    "detail": "model.html?model=villaem3",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/villaem3"
+  },
+  {
+    "id": "neon",
+    "name": "NeoN",
+    "sku": "CHP-6210N",
+    "format": "tabletop",
+    "price": 54,
+    "ice": false,
+    "description": "A compact companion with a colourful personality.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "195mm-wide body",
+      "Eco Mode & hot-water lock"
+    ],
+    "dimensions": "195 × 450 × 405 mm",
+    "weight": "15 kg",
+    "image": "assets/neon.png",
+    "detail": "model.html?model=neon",
+    "terms": "7-year rental plan, self-service. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/neon"
+  },
+  {
+    "id": "dazzie",
+    "name": "Dazzie",
+    "sku": "CHP-1201N",
+    "format": "tabletop",
+    "price": 74,
+    "ice": false,
+    "description": "Small footprint. More room for your kitchen.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "Four preset hot temperatures",
+      "180mm-wide body"
+    ],
+    "dimensions": "180 × 340 × 385 mm",
+    "weight": "7.6 kg",
+    "image": "assets/dazzie.png",
+    "detail": "model.html?model=dazzie",
+    "terms": "7-year rental plan, self-service. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/dazzie"
+  },
+  {
+    "id": "neo-plus",
+    "name": "Neo Plus",
+    "sku": "CHP-264L",
+    "format": "tabletop",
+    "price": 59,
+    "ice": false,
+    "description": "Everyday essentials, made easy to use.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "5.8L total tank capacity",
+      "Detachable drip tray"
+    ],
+    "dimensions": "260 × 483 × 500 mm",
+    "weight": "18 kg",
+    "image": "assets/neo-plus.png",
+    "detail": "neo-plus.html",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/neoplus"
+  },
+  {
+    "id": "ais",
+    "name": "AIS",
+    "sku": "CHPI-7520L",
+    "format": "tabletop",
+    "price": 120,
+    "ice": true,
+    "description": "For ice-cold drinks, without the ice trays.",
+    "temperature": "Hot, cold, ambient & ice",
+    "features": [
+      "Automatic bullet ice",
+      "Customisable dispensing volume"
+    ],
+    "dimensions": "270 × 546 × 515 mm",
+    "weight": "23.9 kg",
+    "image": "assets/ais.png",
+    "detail": "model.html?model=ais",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/ais"
+  },
+  {
+    "id": "cinnamon",
+    "name": "Cinnamon",
+    "sku": "P-6320R",
+    "format": "tabletop",
+    "price": 32,
+    "ice": false,
+    "description": "Simple daily drinking, at room temperature.",
+    "temperature": "Ambient only",
+    "features": [
+      "5L tank capacity",
+      "One-touch dispensing"
+    ],
+    "dimensions": "200 × 400 × 405 mm",
+    "weight": "6.5 kg",
+    "image": "assets/cinnamon.png",
+    "detail": "model.html?model=cinnamon",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/cinnamon"
+  },
+  {
+    "id": "glaze",
+    "name": "Glaze",
+    "sku": "CHP-6310L",
+    "format": "tabletop",
+    "price": 75,
+    "ice": false,
+    "description": "Keep your favourite cold drinks flowing.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "Cold Water + function",
+      "6L total tank capacity"
+    ],
+    "dimensions": "260 × 483 × 510 mm",
+    "weight": "17.3 kg",
+    "image": "assets/glaze.png",
+    "detail": "model.html?model=glaze",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/glaze"
+  },
+  {
+    "id": "ombak",
+    "name": "Ombak",
+    "sku": "CHP-7310R",
+    "format": "tabletop",
+    "price": 90,
+    "ice": false,
+    "description": "Capacity for drinking, cooking and more.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "3.4L hot-water tank",
+      "Customisable dispensing settings"
+    ],
+    "dimensions": "340 × 523 × 518 mm",
+    "weight": "21.9 kg",
+    "image": "assets/ombak.png",
+    "detail": "model.html?model=ombak",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/ombak"
+  },
+  {
+    "id": "coreslim",
+    "name": "Core Slim",
+    "sku": "CHP-5731N",
+    "format": "floor",
+    "price": 89,
+    "ice": false,
+    "description": "A slim standing design for shared spaces.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "12L total tank capacity",
+      "Extendable support tray"
+    ],
+    "dimensions": "260 × 448 × 1170 mm",
+    "weight": "27 kg",
+    "image": "assets/coreslim.png",
+    "detail": "model.html?model=coreslim",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/coreslim"
+  },
+  {
+    "id": "coreplus",
+    "name": "Core Plus",
+    "sku": "CHP-5721L",
+    "format": "floor",
+    "price": 93,
+    "ice": false,
+    "description": "Generous capacity for a busy household or office.",
+    "temperature": "Hot, cold & ambient",
+    "features": [
+      "21.1L total tank capacity",
+      "Touch-panel dispensing"
+    ],
+    "dimensions": "320 × 488 × 1260 mm",
+    "weight": "33 kg",
+    "image": "assets/coreplus.png",
+    "detail": "model.html?model=coreplus",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/coreplus"
+  },
+  {
+    "id": "lucyplus",
+    "name": "Lucy Plus",
+    "sku": "CHPI-620L",
+    "format": "floor",
+    "price": 150,
+    "ice": true,
+    "description": "Ice and water in one standing design.",
+    "temperature": "Hot, cold, ambient & ice",
+    "features": [
+      "1kg ice storage",
+      "Illuminated dispensing area"
+    ],
+    "dimensions": "300 × 500 × 1291 mm",
+    "weight": "35.2 kg",
+    "image": "assets/lucyplus.png",
+    "detail": "model.html?model=lucyplus",
+    "terms": "7-year rental plan. Other plans available.",
+    "source": "https://www.coway.com.my/products/water-purifier/lucyplus"
+  }
+]
