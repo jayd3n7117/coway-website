@@ -1,12 +1,5 @@
 'use strict';
 (() => {
-  // Preserve the approved light product-page appearance by default.
-  document.body.dataset.theme = 'light';
-  document.querySelector('[data-theme-toggle]')?.addEventListener('click', event => {
-    const dark = document.body.dataset.theme !== 'dark';
-    document.body.dataset.theme = dark ? 'dark' : 'light';
-    event.currentTarget.textContent = dark ? 'Switch to light view' : 'Switch to dark view';
-  });
   const grid = document.querySelector('#catalogue-grid');
   const overview = document.querySelector('#model-overview');
   const count = document.querySelector('#result-count');

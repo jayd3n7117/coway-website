@@ -1,0 +1,121 @@
+/* Shared control. Homepage hero already has a dark backdrop in both views. */
+[data-theme-toggle][hidden] { display: none; }
+.site-header [data-theme-toggle],
+#coway-product-slider .slider-links [data-theme-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line, #8ba9ba);
+  border-radius: 99px;
+  background: var(--paper, #132a3b);
+  color: var(--ink, #f2f8fc);
+  font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.site-header [data-theme-toggle][hidden],
+#coway-product-slider .slider-links [data-theme-toggle][hidden] { display: none; }
+[data-theme-toggle]::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset -3px -2px currentColor;
+}
+.site-header [data-theme-toggle][aria-pressed=true],
+#coway-product-slider .slider-links [data-theme-toggle][aria-pressed=true] {
+  background: #24435b;
+  color: #e4f4ff;
+  border-color: #84caff;
+}
+[data-theme-toggle]:focus-visible { outline: 2px solid #55b8ff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .site-header nav,
+  #coway-product-slider .slider-links { gap: 8px; }
+}
+@media (max-width: 420px) {
+  .site-header .brand span { display: none; }
+}
+@media (max-width: 359px) {
+  .site-header [data-theme-toggle] { padding-inline: 10px; }
+  .site-header [data-theme-toggle]::before { content: none; }
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #101923;
+  --paper: #192735;
+  --panel: #192735;
+  --media: #25394a;
+  --ink: #f0f6fb;
+  --muted: #bbceda;
+  --blue: #84caff;
+  --blue-deep: #64bbff;
+  --ice: #203345;
+  --line: #405a6d;
+  --shadow: 0 16px 32px -20px #03070c;
+  background: var(--canvas);
+}
+[data-theme=dark] body { color: var(--ink); background: var(--canvas); }
+[data-theme=dark] .catalogue-page {
+  --canvas: #101923;
+  --panel: #192735;
+  --media: #25394a;
+}
+[data-theme=dark] :is(.product-nav, .header-contact, .plan-card, .feature-story, .detail-card, .skip) {
+  background: var(--paper);
+  border-color: var(--line);
+}
+[data-theme=dark] :is(.spec-section, .faq-section) { background: var(--canvas); }
+[data-theme=dark] :is(.features, .closing) {
+  background: linear-gradient(145deg, #192c3d, #14212d);
+  border-color: var(--line);
+}
+[data-theme=dark] dl > div { border-color: var(--line); }
+[data-theme=dark] :is(.feature-chips span, .plan-card:has(input:checked)) {
+  background: #243b50;
+  color: var(--ink);
+}
+[data-theme=dark] .plan-card:has(input:checked) { border-color: var(--blue); }
+[data-theme=dark] :is(.price-line strong, .service-notes li::before, .voucher-label) { color: var(--blue); }
+[data-theme=dark] :is(.gallery-stage, .gallery-thumbs button) {
+  background: linear-gradient(135deg, #d4dfe5, #a7c3d2);
+  border-color: var(--line);
+}
+[data-theme=dark] .gallery-thumbs button[aria-pressed=true] { border-color: #00558c; }
+[data-theme=dark] .image-caption { color: #203747; }
+[data-theme=dark] .voucher {
+  --voucher-surface: #1e354a;
+  --voucher-text: var(--ink);
+  --voucher-muted: var(--muted);
+  background: linear-gradient(150deg, var(--voucher-surface), var(--paper));
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+[data-theme=dark] .voucher-bundle { --voucher-surface: #273448; }
+
+/* Preserve the color treatment of category tiles, photos and promo artwork. */
+[data-theme=dark] #coway-combined-homepage,
+[data-theme=dark] #coway-brand-trust,
+[data-theme=dark] #coway-category-showcase,
+[data-theme=dark] #coway-lifestyle-slider {
+  background: var(--canvas);
+  color: var(--ink);
+}
+[data-theme=dark] #coway-category-showcase { background: linear-gradient(145deg, #192c3d, #101923); }
+[data-theme=dark] #coway-brand-trust :is(.trust-kicker, .homes h3 strong, .lab .seal),
+[data-theme=dark] #coway-category-showcase .category-kicker,
+[data-theme=dark] #coway-lifestyle-slider .lifestyle-kicker { color: var(--blue); }
+[data-theme=dark] #coway-brand-trust .trust-lead,
+[data-theme=dark] #coway-category-showcase .category-lead,
+[data-theme=dark] #coway-brand-trust :is(.homes, .lab) :is(p, small) { color: var(--muted); }
+[data-theme=dark] #coway-brand-trust :is(.trust-panel.homes, .trust-panel.lab) { background: var(--paper); color: var(--ink); }
+[data-theme=dark] #coway-brand-trust .lab::after {
+  background: linear-gradient(90deg, #192735 0%, #192735f5 48%, #192735a8 72%, #19273526);
+}
+[data-theme=dark] #coway-brand-trust .lab .seal { background: #243b50; }
