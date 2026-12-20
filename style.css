@@ -156,7 +156,7 @@ footer small{grid-column:2;color:var(--muted);font-size:11px}
   .cta-caption,.price-qualifier,.price-terms,.service-notes{font-size:12px}
   .product-nav .wrap>span{display:none}.product-nav>.wrap{justify-content:center;min-height:60px}.product-nav .wrap>div{width:100%;justify-content:space-between;gap:12px}
   .section-pad{padding:56px 0}.section-heading h2{font-size:37px}.section-heading>p:last-child{font-size:15px}
-  .features>.wrap>.section-heading{margin-bottom:34px}.benefit-grid{grid-template-columns:1fr;gap:24px;margin-bottom:40px}.benefit-grid article{padding:0 12px;text-align:left;display:grid;grid-template-columns:65px 1fr;column-gap:12px}.benefit-symbol{grid-row:span 2;margin:4px 0 0;font-size:15px}.benefit-grid h3{font-size:22px;margin-bottom:8px}.benefit-grid p{margin:0;font-size:15px;max-width:none}
+  .features>.wrap>.section-heading{margin-bottom:34px}.benefit-grid{grid-template-columns:1fr;gap:24px;margin-bottom:40px}.benefit-grid article{padding:0 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr)}.benefit-symbol{grid-row:auto;margin:0 0 6px;font-size:15px;overflow-wrap:anywhere}.benefit-grid h3{font-size:22px;margin-bottom:8px}.benefit-grid p{margin:0;font-size:15px;max-width:none}
   .feature-story{grid-template-columns:1fr;border-radius:20px}.story-copy{padding:28px}.story-copy h2{font-size:46px}.story-copy>p:not(.eyebrow){max-width:none}
   .detail-grid{grid-template-columns:1fr;gap:20px}.detail-card>div{padding:26px 24px 16px}.detail-card h3{font-size:24px}.detail-card p{font-size:15px}
   .spec-layout,.faq-layout{grid-template-columns:1fr;gap:32px}.spec-sheet h3{margin-bottom:8px}dl>div{font-size:14px;gap:16px}

@@ -1407,6 +1407,15 @@
     #coway-category-showcase .mattress .tile-visual .product-art { --product-scale: 1.1; }
     #coway-category-showcase .mobile-action-label { display: none; }
 
+    @media (min-width: 1100px) {
+      #coway-category-showcase .category-tile .tile-visual .product-art {
+        scale: calc(var(--product-scale, 1) * var(--desktop-product-zoom, 1.25));
+        transform-origin: center 20%;
+      }
+      #coway-category-showcase .aircond,
+      #coway-category-showcase .mattress { --desktop-product-zoom: 1.1; }
+    }
+
     @media (max-width: 1099px) {
       #coway-category-showcase .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #coway-category-showcase .category-tile { height: 420px; }
@@ -1414,15 +1423,32 @@
 
     @media (max-width: 740px) {
       #coway-category-showcase .category-grid { gap: 10px; }
-      #coway-category-showcase .category-tile { height: 330px; border-radius: 20px; }
-      #coway-category-showcase .tile-copy { padding: 20px 10px 0; }
+      #coway-category-showcase .category-tile { height: clamp(290px, 78vw, 330px); border-radius: 20px; }
+      #coway-category-showcase .tile-copy { padding: 16px 10px 0; }
       #coway-category-showcase .category-tile h3 { font-size: 19px; }
-      #coway-category-showcase .category-tile p { min-height: 3.9em; font-size: 12px; margin-top: 6px; }
-      #coway-category-showcase .tile-actions { margin-top: 10px; }
+      #coway-category-showcase .category-tile p { min-height: 2.6em; font-size: 12px; margin-top: 6px; }
+      #coway-category-showcase .tile-actions { margin-top: 8px; }
       #coway-category-showcase .tile-actions a { font-size: 13px; padding: 10px 15px; }
       #coway-category-showcase .tile-actions a:not(.primary),
       #coway-category-showcase .desktop-action-label { display: none; }
       #coway-category-showcase .mobile-action-label { display: inline; }
+
+      #coway-category-showcase .tile-visual { margin: 8px 0 0; }
+      #coway-category-showcase .category-tile .tile-visual .product-art {
+        object-position: center;
+        scale: calc(var(--product-scale, 1) * var(--mobile-product-zoom, 1.35));
+        transform-origin: center 20%;
+      }
+      #coway-category-showcase .aircond { --mobile-product-zoom: 1.15; }
+      #coway-category-showcase .mattress { --mobile-product-zoom: 1.18; }
+      #coway-category-showcase .category-tile::after {
+        grid-row: 2;
+        grid-column: 1;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      #coway-category-showcase .outdoor::after { height: 94%; }
+      #coway-category-showcase .aircond::after { height: 58%; }
     }
 
     @media (max-width: 359px) {
