@@ -1,11 +1,9 @@
 'use strict';
 (() => {
-  const section = document.querySelector('#offers');
-  if (!section) return;
   const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const enquiry = (model, offer) => 'https://wa.me/601125375633?text=' + encodeURIComponent(`Hi, I'd like to redeem the ${offer} for ${model}. Please confirm eligibility, current availability and the full promotion terms.`);
 
-  function render(model) {
+  function render(model, section) {
     section.innerHTML = `<div class="offers-heading"><p class="offer-kicker">A LITTLE MORE TO LOOK FORWARD TO</p><h2>Good choices. Extra savings.</h2><p>Found your fit? Ask us about these two promotions.</p></div>
       <div class="voucher-grid">
         <article class="voucher voucher-anniversary">
@@ -22,9 +20,16 @@
       <p class="voucher-fineprint"><strong>Promotions may change from time to time.</strong> Please contact us on WhatsApp for the latest offers, prices, availability and applicable terms before ordering.</p>
       <p class="voucher-fineprint">*Promotion enquiries for ${safe(model)}. Availability and eligibility must be confirmed by your agent. We will also confirm whether the offers can be combined. Sending an enquiry does not reserve or apply a discount.</p>`;
     section.removeAttribute('aria-busy');
+    if (location.hash === '#offers') requestAnimationFrame(() => section.scrollIntoView({behavior:'instant',block:'start'}));
   }
 
-  async function init() {
+  document.addEventListener('product:offers-ready', event => {
+    const section = event.target.querySelector('#offers');
+    const item = event.detail;
+    if (section && item) render(`Coway ${item.name} (${item.sku})`, section);
+  });
+
+  async function init(section) {
     const modelId = new URL(location.href).searchParams.get('model');
     let model = section.dataset.model || 'Coway water purifiers';
     if (modelId) {
@@ -41,8 +46,8 @@
         return;
       }
     }
-    render(model);
-    if (location.hash === '#offers') requestAnimationFrame(() => section.scrollIntoView({behavior:'instant',block:'start'}));
+    render(model, section);
   }
-  init();
+  const staticSection = document.querySelector('#offers');
+  if (staticSection) init(staticSection);
 })();
