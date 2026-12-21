@@ -11,9 +11,10 @@ class OutdoorFilterPreviewTests(unittest.TestCase):
         self.assertTrue(page.is_file(), "Outdoor Filters preview is missing")
         return page.read_text(encoding="utf-8")
 
-    def test_both_homepage_outdoor_links_open_the_product(self):
+    def test_homepage_outdoor_links_open_the_outdoor_range(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(homepage.count('href="outdoor-filters.html"'), 2)
+        for classes in ("primary category-explore", "tile-product-link", "lifestyle-cta"):
+            self.assertIn(f'class="{classes}" href="outdoor-filters.html"', homepage)
         self.preview()
 
     def test_product_has_qualified_specs_and_model_specific_vouchers(self):

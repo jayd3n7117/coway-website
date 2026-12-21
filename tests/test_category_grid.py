@@ -22,6 +22,26 @@ class CategoryGridTests(unittest.TestCase):
         self.assertEqual(section.count('class="tile-visual"'), 10)
         self.assertEqual(section.count('class="product-art"'), 10)
 
+    def test_all_category_photos_link_to_the_full_category(self):
+        section = HTML.split('<section id="coway-category-showcase"', 1)[1].split('</section>', 1)[0]
+        links = re.findall(
+            r'<div class="tile-visual"><a class="tile-product-link" href="([^"]+)"[^>]*><img class="product-art"[^>]*></a></div>',
+            section,
+        )
+        self.assertEqual(links, [
+            "water-purifiers.html",
+            "air-purifiers.html",
+            "outdoor-filters.html",
+            "air-conditioners.html",
+            "mattresses.html",
+            "massage.html",
+            "laundry.html",
+            "refrigerators.html",
+            "dehumidifiers.html",
+            "bidets.html",
+        ])
+        self.assertEqual(section.count('class="primary category-explore"'), 10)
+
     def test_dehumidifier_and_bidet_use_the_same_card_markup(self):
         for target, heading in (("dehumidifiers", "Dehumidifiers"), ("bidets", "Hands-free Bidets")):
             section = HTML.split('<section id="coway-category-showcase"', 1)[1].split('</section>', 1)[0]
