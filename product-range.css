@@ -1,0 +1,32 @@
+.range-models-title { font-size: clamp(28px, 4vw, 46px); padding-top: 42px; }
+.range-collection .collection-hero-inner { min-height: 520px; }
+.range-collection .collection-copy h2 { font-family: inherit; font-size: clamp(38px, 5.1vw, 76px); font-weight: 750; line-height: 1.02; letter-spacing: -.055em; margin: 0 0 24px; }
+.range-hero-visual { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: clamp(6px, 1vw, 22px); height: clamp(220px, 35vw, 395px); }
+.range-hero-photo { display: grid; place-items: center; min-width: 0; height: 100%; }
+.range-hero-photo img { display: block; width: 100%; height: auto; max-height: 92%; object-fit: contain; border-radius: 18px; filter: drop-shadow(0 16px 14px #17364a21); }
+.range-hero-visual[data-hero-count="1"] .range-hero-photo img { max-width: 74%; }
+.range-hero-visual[data-hero-count="3"] .range-hero-photo:nth-child(2) { transform: translateY(-12px); }
+.range-hero-photo.range-hero-scene img { max-width: 100%; }
+.range-hero-scene { align-self: center; }
+.range-page #models { scroll-margin-top: 16px; }
+.range-page #range-content > .catalogue-section { padding-top: 10px; }
+.range-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 36px; }
+.range-categories a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 15px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+.range-categories [aria-current=page] { border-color: var(--blue); color: var(--blue); font-weight: 700; }
+.range-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #f4f7fa; border-radius: 18px; margin-bottom: 20px; }
+.range-card .model-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 0 20px 20px; }
+.range-card .model-name { font-size: clamp(21px, 3vw, 27px); line-height: 1.14; margin-bottom: 9px; }
+.range-card .model-id { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; margin-bottom: 12px; }
+.range-card .model-copy > p:last-of-type { margin-bottom: 18px; }
+.range-card .button { align-self: start; margin-top: auto; }
+.range-page .range-sku { overflow-wrap: anywhere; }
+.range-page .gallery-thumbs { grid-template-columns: repeat(4, minmax(0, 104px)); }
+.range-page .air-feature-image img, .range-page .air-detail-grid img { object-position: center; }
+.range-page #offers { scroll-margin-top: 74px; }
+.range-page .spec-sheet { min-width: 0; }
+.range-page .range-spec-value { overflow-wrap: anywhere; }
+@media(max-width: 767px) {
+  .range-collection .collection-hero-inner { min-height: 0; }
+  .range-hero-visual { height: clamp(165px, 54vw, 270px); }
+  .range-hero-photo img { border-radius: 12px; }
+}
