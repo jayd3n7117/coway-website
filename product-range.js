@@ -153,7 +153,6 @@
       + esc(enquiry(m, 'pricing and availability')) + '">Check pricing and availability <span aria-hidden="true">↗</span></a></div></section>'
       + '<nav class="product-nav" aria-label="On this page"><div class="wrap"><span>' + esc(m.name)
       + '</span><div><a href="#features">Features</a><a href="#specifications">Specifications</a><a href="#questions">Questions</a></div></div></nav>'
-      + '<section id="offers" class="offers-section wrap" aria-label="Promotion vouchers" aria-busy="true"><p>Loading promotion enquiries…</p></section>'
       + '<section id="features" class="features section-pad"><div class="wrap"><header class="section-heading"><p class="eyebrow">THE EVERYDAY DETAILS</p><h2>Get to know ' + esc(m.name)
       + '.</h2></header><div class="benefit-grid">' + features + '</div>'
       + '<div class="feature-story"><div class="air-feature-image">' + picture('story', 'Coway feature image')
@@ -168,7 +167,8 @@
       + '<div class="faq-list"><details><summary>Which variant should I choose?</summary><p>Check the specification rows above, then ask your agent to confirm fit, options and installation for your address.</p></details>'
       + '<details><summary>Can I use a voucher on this model?</summary><p>Ask about the current offer. Your agent must confirm eligible variants, duration, availability and whether promotions can be combined.</p></details></div></div></section>'
       + '<section class="closing wrap"><div><p class="eyebrow">YOUR HOME. YOUR QUESTIONS.</p><h2>Let’s find your fit.</h2></div><a class="button primary" href="' + esc(enquiry(m, 'product options')) + '">Ask about this model ↗</a></section>'
-      + (related ? '<section class="wrap section-pad"><h2>Other models in ' + esc(links[group]) + '</h2><nav class="range-categories" aria-label="Other models">' + related + '</nav></section>' : '');
+      + (related ? '<section class="wrap section-pad"><h2>Other models in ' + esc(links[group]) + '</h2><nav class="range-categories" aria-label="Other models">' + related + '</nav></section>' : '')
+      + '<section id="offers" class="offers-section wrap" aria-label="Promotion vouchers" aria-busy="true"><p>Loading promotion enquiries…</p></section>';
     root.dispatchEvent(new CustomEvent('product:offers-ready', {bubbles: true, detail: {name: m.name.replace(/^Coway /, ''), sku: m.sku}}));
     bindGallery();
     const hash = location.hash.slice(1);

@@ -45,14 +45,6 @@
     requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({block:'start'}));
   }
 
-  function placeModelOffers(item) {
-    const offers = document.querySelector('#offers');
-    const productNav = overview.querySelector('.product-nav');
-    if (!offers || !productNav) return;
-    productNav.insertAdjacentElement('afterend', offers);
-    offers.dataset.model = `Coway ${item.name} (${item.sku})`;
-  }
-
   function bindModelGallery() {
     const image = document.querySelector('#main-product');
     const status = document.querySelector('#gallery-status');
@@ -210,7 +202,6 @@
       <section id="questions" class="faq-section section-pad"><div class="wrap faq-layout"><header class="section-heading" data-reveal><p class="eyebrow">A LITTLE MORE CLARITY</p><h2>Good questions.</h2><p>Let's get the details right before you decide.</p></header><div class="faq-list" data-reveal><details><summary>What does the starting rental price mean?</summary><p>The displayed RM${item.price}/month rate is a starting rate for the stated plan, not a promise that every plan costs the same. Ask us to confirm the latest offer and complete contract terms.</p></details><details><summary>Is servicing included?</summary><p>Servicing and warranty depend on the selected package. We will confirm the schedule, coverage and any applicable fees before you sign up.</p></details><details><summary>Will ${escapeHTML(item.name)} suit my space?</summary><p>${escapeHTML(detail.question)} Share a photo and approximate measurements of the intended location so we can help check the setup.</p></details>${(detail.extraFaqs ?? []).map(({question, answer}) => `<details><summary>${escapeHTML(question)}</summary><p>${escapeHTML(answer)}</p></details>`).join('')}</div></div></section>
       <section class="closing wrap" data-reveal><div><p class="eyebrow">YOUR HOME. YOUR QUESTIONS.</p><h2>Let's find your fit.</h2><p>Talk through ${escapeHTML(item.name)} with a Coway sales agent.</p></div><a class="button primary" href="${whatsapp(item.name,'help deciding whether this model suits my home')}">Ask about ${escapeHTML(item.name)} <span aria-hidden="true">↗</span></a></section>`;
     overview.setAttribute('aria-busy','false');
-    placeModelOffers(item);
     bindModelGallery(item, detail);
     bindModelPlans(item);
     imageFallbacks();

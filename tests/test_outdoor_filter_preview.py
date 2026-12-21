@@ -22,7 +22,7 @@ class OutdoorFilterPreviewTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertIn('data-model="Coway Outdoor Filter (POE-23A)"', page)
         self.assertIn('src="offers.js?', page)
-        self.assertLess(page.index('id="offers"'), page.index('id="features"'))
+        self.assertLess(page.index('id="questions"'), page.index('id="offers"'))
         self.assertIn("data-theme-toggle", page)
         self.assertNotIn("coway.com.my", page)
 
