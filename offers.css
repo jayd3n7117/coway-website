@@ -25,6 +25,8 @@
 .voucher-redeem .button.primary:hover{background:#005494;border-color:#005494;color:#fff}
 .voucher-redeem .button:focus-visible{outline:3px solid #0067b9;outline-offset:5px}
 .voucher-fineprint{font-size:12px;line-height:1.7;max-width:1000px;margin:20px 0 0}
+/* Also used by standalone product pages that don't load catalogue.css. */
+.collection-footer > .advice-cta{display:inline-flex;align-items:center;min-height:44px}
 .model-offers-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;color:var(--blue);font-size:12px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:767px){.offers-section{padding-block:28px 40px}.voucher-grid{grid-template-columns:minmax(0,1fr);gap:20px}.voucher-main{padding:22px 24px 0}.voucher-redeem{padding:16px 24px 28px}.voucher h3{font-size:60px}.voucher-redeem p{max-width:100%;min-height:0;margin-bottom:20px}.offers-heading>p:last-child{font-size:16px}}
 @media(max-width:359px){.voucher-main{padding:20px 20px 0}.voucher-redeem{padding:16px 20px 24px}.voucher-redeem .button{width:100%;padding-inline:12px;font-size:13px}.voucher h3{font-size:56px}.voucher-currency{font-size:20px}}

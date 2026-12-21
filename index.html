@@ -279,7 +279,34 @@
       font-size: 13px;
     }
 
-    #coway-product-slider .slider-links span { opacity: .82; }
+    #coway-product-slider .slider-section-links,
+    #coway-product-slider .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: inherit;
+    }
+
+    #coway-product-slider .slider-section-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #coway-product-slider .slider-section-links a:hover,
+    #coway-product-slider .slider-section-links a:focus-visible {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+
+    #coway-product-slider .slider-section-links a:focus-visible {
+      outline: 2px solid #55b8ff;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
 
     #coway-product-slider button {
       appearance: none;
@@ -528,8 +555,27 @@
 
     @media (max-width: 760px) {
       #coway-product-slider { min-height: 780px; border-radius: 22px; }
-      #coway-product-slider .slider-nav { width: calc(100% - 30px); height: 62px; }
-      #coway-product-slider .slider-links span { display: none; }
+      #coway-product-slider .slider-nav {
+        width: calc(100% - 30px);
+        height: auto;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2px 10px;
+        padding-block: 8px;
+      }
+      #coway-product-slider .slider-links { display: contents; }
+      #coway-product-slider .slider-section-links {
+        justify-content: flex-end;
+        gap: clamp(8px, 3vw, 20px);
+        color: #c7d5de;
+        font-size: 12px;
+      }
+      #coway-product-slider .slider-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 13px;
+      }
       #coway-product-slider .slider-wordmark { font-size: 23px; }
       #coway-product-slider .slider-offer { padding: 8px 12px; font-size: 12px; }
       #coway-product-slider .slider-copy { margin-top: 34px; }
@@ -554,12 +600,18 @@
     }
   </style>
 
-  <div class="slider-nav" aria-label="Concept navigation">
+  <div class="slider-nav">
     <div class="slider-wordmark" aria-label="Coway">coway</div>
     <div class="slider-links">
-      <span>Products</span><span>Why Coway</span><span>Support</span>
-      <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false">Dark view</button>
-      <a class="slider-offer sales-cta" href="https://wa.me/601125375633?text=Hi%2C%20I%27m%20interested%20in%20Coway%27s%20current%20RM20%20promotion.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Get offer</a>
+      <nav class="slider-section-links" aria-label="Main navigation">
+        <a href="#coway-category-showcase">Products</a>
+        <a href="#coway-brand-trust">Why Coway</a>
+        <a href="#authorized-agent">Support</a>
+      </nav>
+      <div class="slider-controls">
+        <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false">Dark view</button>
+        <a class="slider-offer sales-cta" href="https://wa.me/601125375633?text=Hi%2C%20I%27m%20interested%20in%20Coway%27s%20current%20RM20%20promotion.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Get offer</a>
+      </div>
     </div>
   </div>
 
