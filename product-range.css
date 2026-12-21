@@ -9,16 +9,11 @@
 .range-hero-photo.range-hero-scene img { max-width: 100%; }
 .range-hero-scene { align-self: center; }
 .range-page #models { scroll-margin-top: 16px; }
-.range-page #range-content > .catalogue-section { padding-top: 10px; }
+.range-filters { margin-block: 18px 28px; }
 .range-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 36px; }
 .range-categories a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 15px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
 .range-categories [aria-current=page] { border-color: var(--blue); color: var(--blue); font-weight: 700; }
-.range-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #f4f7fa; border-radius: 18px; margin-bottom: 20px; }
-.range-card .model-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 0 20px 20px; }
-.range-card .model-name { font-size: clamp(21px, 3vw, 27px); line-height: 1.14; margin-bottom: 9px; }
-.range-card .model-id { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; margin-bottom: 12px; }
-.range-card .model-copy > p:last-of-type { margin-bottom: 18px; }
-.range-card .button { align-self: start; margin-top: auto; }
+.range-page .model-format { overflow-wrap: anywhere; }
 .range-page .range-sku { overflow-wrap: anywhere; }
 .range-page .gallery-thumbs { grid-template-columns: repeat(4, minmax(0, 104px)); }
 .range-page .air-feature-image img, .range-page .air-detail-grid img { object-position: center; }

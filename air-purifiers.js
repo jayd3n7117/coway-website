@@ -11,12 +11,12 @@
   const ringgit = amount => 'RM' + Number(amount).toLocaleString('en-MY');
 
   function renderCatalogue(models) {
-    catalogue.innerHTML = models.map(m => '<article class="model-card" data-coverage="' + e(m.coverage) + '">'
-      + '<a class="model-media" href="' + details(m) + '" aria-label="View ' + e(m.name) + ' details"><img src="' + photo(m, m.photos[0][0]) + '" alt="Coway ' + e(m.name) + ' air purifier" width="500" height="500" loading="lazy"></a>'
-      + '<div class="model-body"><p class="model-format">' + e(m.sku) + '</p><h3>' + e(m.name) + '</h3><p class="model-description">' + e(m.intro) + '</p>'
-      + '<ul class="model-features"><li>' + e(m.coverage) + ' m² listed coverage</li><li>' + e(m.modes) + '</li><li>' + e(m.colors) + '</li></ul>'
-      + '<div class="model-price"><small>From</small> <strong>' + ringgit(m.price) + '</strong><span>/ month*</span></div><p class="model-terms">' + e(m.plan) + '</p>'
-      + '<div class="model-actions"><a class="button primary" href="' + details(m) + '">View details <span aria-hidden="true">↗</span></a><a class="advice-link" href="' + e(whatsapp(m, 'current pricing and availability')) + '">Get advice</a></div></div></article>').join('');
+    catalogue.innerHTML = models.map(m => window.COWAY_CATALOGUE_CARD({
+      name: m.name, format: m.sku, description: m.intro,
+      features: [m.coverage + ' m² listed coverage', m.modes, m.colors],
+      image: photo(m, m.photos[0][0]), detail: details(m),
+      advice: whatsapp(m, 'current pricing and availability'), rental: m.price, plan: m.plan, coverage: m.coverage
+    })).join('');
     const cards = [...catalogue.querySelectorAll('.model-card')];
     const filters = [...document.querySelectorAll('[data-air-filter]')];
     function apply(filter) {

@@ -25,13 +25,19 @@
   };
   const q = new URLSearchParams(location.search);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const categoryUrl = id => 'product-range.html?category=' + encodeURIComponent(id);
+  const categoryUrl = id => id + '.html';
   const modelUrl = id => 'product-range-model.html?model=' + encodeURIComponent(id);
   const enquiry = (m, topic) => 'https://wa.me/601125375633?text=' + encodeURIComponent("Hi, I'd like to ask about " + topic + ' for the Coway ' + m.name.replace(/^Coway /, '') + ' (' + m.sku + '). Please confirm availability and the applicable terms.');
   const alt = (m, part) => m.name + ' — ' + part;
   const img = (file, label, attrs = '') => '<img src="' + esc(file) + '" alt="' + esc(label) + '" ' + attrs + '>';
-  const catNav = selected => '<nav class="range-categories" aria-label="Product lines">' + Object.entries(links)
-    .map(([id, name]) => '<a ' + (id === selected ? 'aria-current="page" ' : '') + 'href="' + categoryUrl(id) + '">' + esc(name) + '</a>').join('') + '</nav>';
+  const filters = {
+    'air-conditioners': [['P-Series', ['pseries']], ['F-Series', ['fseries']]],
+    mattresses: [['Adjustable', ['smartmattress']], ['Non-adjustable', ['elite', 'primelite', 'prime2']]],
+    massage: [['Massage chairs', ['pebble', 'mine', 'massagechair', 'senno', 'sennoplus']], ['Massage beds', ['massagebed']]],
+    laundry: [['Washer dryers', ['washer-dryer-12-9kg', 'washer-dryer-10-6kg']], ['Washers', ['front-load-12kg']]],
+    refrigerators: [['Four-door', ['multidoor551l']], ['Two-door', ['sidebyside715l']]],
+    bidets: [['Electronic', ['flowletplus']], ['Battery-powered', ['flowlet']]]
+  };
 
   function setHeading(name, group) {
     document.title = name + ' | Coway Sales';
@@ -43,27 +49,39 @@
   }
 
   function renderCatalogue(data) {
-    const requested = q.get('category');
-    const selected = Object.hasOwn(links, requested) ? requested : null;
-    const name = links[selected] ?? 'Explore the Coway range';
-    const groups = Object.entries(data).filter(([id]) => !links[selected] || id === selected);
-    setHeading(name, links[selected] ? selected : null);
-    const [headline, intro] = heroes[selected] ?? ['Explore the Coway range.', 'Find the next addition to your home. Browse by product line, then compare photos, features and specifications.'];
-    const heroModels = selected ? data[selected].slice(0, 3) : ['dehumidifiers','laundry','refrigerators'].map(group => data[group][0]);
+    const selected = root.dataset.category;
+    const name = links[selected];
+    const models = data[selected];
+    const options = filters[selected] ?? [];
+    setHeading(name, selected);
+    const [headline, intro] = heroes[selected];
+    const heroModels = models.slice(0, 3);
     root.innerHTML = '<section class="collection-hero range-collection" aria-labelledby="range-title"><div class="wrap collection-hero-inner">'
-      + '<div class="collection-copy"><p class="eyebrow">' + esc(selected ? 'THE COWAY ' + name + ' COLLECTION' : 'THE COWAY HOME') + '</p>'
+      + '<div class="collection-copy"><p class="eyebrow">' + esc('THE COWAY ' + name + ' COLLECTION') + '</p>'
       + '<h1 id="range-title">' + esc(headline) + '</h1><p>' + esc(intro) + '</p>'
-      + '<a class="button primary" href="#models">' + esc(selected ? 'Explore ' + name : 'Explore products') + ' <span aria-hidden="true">↓</span></a></div>'
+      + '<a class="button primary" href="#models">' + esc('Explore ' + name) + ' <span aria-hidden="true">↓</span></a></div>'
       + '<div class="collection-visual range-hero-visual" data-hero-count="' + heroModels.length + '">'
       + heroModels.map(m => '<div class="range-hero-photo">' + img(m.photos.product, alt(m, 'product view'), 'width="500" height="500"') + '</div>').join('')
-      + '</div></div></section><div class="wrap" id="models"><h2 class="range-models-title">' + esc(name) + '</h2>' + catNav(selected) + '</div>'
-      + groups.map(([id, models]) => '<section class="catalogue-section wrap" aria-label="' + esc(links[id]) + '">'
-        + (!links[selected] ? '<h2>' + esc(links[id]) + '</h2>' : '')
-        + '<div class="catalogue-grid">' + models.map(m => '<article class="model-card range-card">'
-          + img(m.photos.product, alt(m, 'product view'), 'loading="lazy" width="640" height="480"')
-          + '<div class="model-copy"><h3 class="model-name">' + esc(m.name) + '</h3><p class="model-id">' + esc(m.sku)
-          + '</p><p>' + esc(m.intro) + '</p><a class="button primary" aria-label="Explore ' + esc(m.name) + '" href="' + modelUrl(m.id) + '">Explore model <span aria-hidden="true">↗</span></a></div></article>').join('')
-        + '</div></section>').join('');
+      + '</div></div></section><section class="catalogue-section wrap" id="models" aria-labelledby="range-models-title">'
+        + '<h2 class="range-models-title" id="range-models-title">' + esc(name) + '</h2>'
+        + (options.length ? '<div class="filters range-filters" role="group" aria-label="Filter models"><button type="button" aria-pressed="true">All models</button>'
+          + options.map(([label]) => '<button type="button" aria-pressed="false">' + esc(label) + '</button>').join('') + '</div><p class="sr-only" role="status"></p>' : '')
+        + '<div class="catalogue-grid">' + models.map(m => window.COWAY_CATALOGUE_CARD({
+          name: m.name, format: m.sku, description: m.intro, features: m.features.map(([label]) => label),
+          image: m.photos.product, detail: modelUrl(m.id), advice: enquiry(m, 'pricing and availability'),
+          rental: m.catalogueRental?.[0], plan: m.catalogueRental?.[1]
+        })).join('')
+        + '</div></section>';
+    const buttons = [...root.querySelectorAll('.range-filters button')];
+    const cards = [...root.querySelectorAll('.model-card')];
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      const ids = index ? options[index - 1][1] : null;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach((card, i) => { card.hidden = ids !== null && !ids.includes(models[i].id); });
+      const count = cards.filter(card => !card.hidden).length;
+      root.querySelector('[role="status"]').textContent = count + (count === 1 ? ' model shown' : ' models shown');
+    }));
+    if (location.hash === '#models') document.getElementById('models').scrollIntoView();
   }
 
   function bindGallery() {
@@ -157,7 +175,12 @@
     if (['overview','features','specifications','questions'].includes(hash)) document.getElementById(hash).scrollIntoView();
   }
 
-  fetch('product-range.json?v=2').then(r => {
+  if (root.dataset.range === 'catalogue' && !Object.hasOwn(links, root.dataset.category)) {
+    const legacy = q.get('category');
+    location.replace(Object.hasOwn(links, legacy) ? categoryUrl(legacy) + location.hash : './#coway-category-showcase');
+    return;
+  }
+  fetch('product-range.json?v=3').then(r => {
     if (!r.ok) throw Error('Unavailable');
     return r.json();
   }).then(data => root.dataset.range === 'detail' ? renderModel(data) : renderCatalogue(data))

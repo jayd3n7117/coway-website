@@ -1,5 +1,13 @@
 'use strict';
 (() => {
+  document.querySelector('#outdoor-model-card').innerHTML = window.COWAY_CATALOGUE_CARD({
+    name: 'Outdoor Filter', format: 'Point-of-entry filter · POE-23A',
+    description: 'Filter the household supply at your main water entry point.',
+    features: ['0.01 µm PVDF membrane', '3,200–3,300 L/h at 60 psi', 'Wall-mounted or floor-standing'],
+    image: 'assets/outdoor-filters/product.png', detail: '#overview', offers: '#offers',
+    advice: 'https://wa.me/601125375633?text=Hi%2C%20I%27d%20like%20advice%20on%20the%20Coway%20Outdoor%20Filter%20POE-23A.',
+    rental: 60, plan: 'Coway-listed 7-year rental'
+  });
   const gallery = document.querySelector('.gallery-thumbs');
   const photos = [...gallery.querySelectorAll('[data-outdoor-image]')];
   const main = document.querySelector('#main-product');
