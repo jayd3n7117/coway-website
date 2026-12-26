@@ -53,5 +53,5 @@ class AirPurifierPreviewTests(unittest.TestCase):
         for name in ("air-purifiers.html", "air-model.html"):
             with self.subTest(page=name):
                 html = (ROOT / name).read_text(encoding="utf-8")
-                for expected in ('src="theme.js?v=1"', 'data-theme-toggle', 'href="./">Home</a>', 'src="air-purifiers.js?v='):
+                for expected in ('src="theme.js?v=products-2"', 'data-theme-toggle', 'href="./">Home</a>', 'src="air-purifiers.js?v='):
                     self.assertIn(expected, html)

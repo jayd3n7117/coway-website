@@ -161,6 +161,7 @@
     const id = new URL(location.href).searchParams.get('model');
     const item = catalogue.find(model => model.id === id);
     if (!item) {
+      missingModel();
       overview.innerHTML = '<div class="empty-state wrap"><h1>Model not found.</h1><p>Choose a water purifier from the collection.</p><a class="button primary" href="water-purifiers.html#models">Explore models</a></div>';
       overview.setAttribute('aria-busy','false');
       return;
@@ -181,7 +182,7 @@
     const modelLabel = `${item.sku} · ${detail.colours}`;
     const tankNote = capacityNote(detail.capacities, detail.capacityNoteOverrides);
     const format = item.format === 'floor' ? 'FLOOR-STANDING WATER PURIFIER' : 'TABLETOP WATER PURIFIER';
-    document.title = `${item.name} | Coway Sales`;
+    setProductMetadata(item, 'Water Purifier', item.temperature + '. ' + item.features.join('. ') + '.');
     document.querySelector('.header-contact').href = whatsapp(item.name);
     overview.innerHTML = `<div class="breadcrumb wrap"><a href="./#coway-category-showcase">Products</a><span aria-hidden="true">/</span><a href="water-purifiers.html#models">Water purifiers</a><span aria-hidden="true">/</span><span>${escapeHTML(item.name)}</span></div>
       <section id="overview" class="product-hero wrap" aria-labelledby="product-title">

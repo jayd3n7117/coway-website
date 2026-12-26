@@ -4,6 +4,17 @@ from pathlib import Path
 
 
 class HomepageNavigationTests(unittest.TestCase):
+    def test_dropdown_matches_the_homepage_categories(self):
+        root = Path(__file__).resolve().parents[1]
+        home = (root / "index.html").read_text(encoding="utf8")
+        script = (root / "theme.js").read_text(encoding="utf8")
+        tiles = re.findall(r'<h3>([^<]+)</h3>\s*<p>[^<]*</p>\s*<div class="tile-actions"><a class="primary category-explore" href="([^"]+)"', home)
+        links = re.findall(r"\['([^']+)', '([^']+\.html)'\]", script)
+        self.assertEqual(len(tiles), 10)
+        self.assertEqual(links, tiles)
+        for _, page in links:
+            self.assertTrue((root / page).is_file(), page)
+
     def test_primary_links_point_to_unique_homepage_sections(self):
         page = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav[^>]+aria-label="Main navigation"[^>]*>(.*?)</nav>', page, re.S)

@@ -67,7 +67,7 @@
   }
 
   function renderProduct(m) {
-    document.title = m.name + ' Air Purifier | Coway Sales';
+    setProductMetadata(m, 'Air Purifier', m.coverage + ' m² listed coverage. ' + m.intro);
     document.querySelector('.header-contact').href = whatsapp(m, 'current offers');
     const [mainFile, mainLabel] = m.photos[0];
     const [storyImage, coverageImage, fitImage] = m.featurePhotos;
@@ -123,6 +123,7 @@
   }).then(models => {
     if (catalogue) return renderCatalogue(models);
     const m = models.find(entry => entry.id === new URLSearchParams(location.search).get('model'));
+    if (!m) missingModel();
     if (m) renderProduct(m);
     else product.innerHTML = '<div class="empty-state wrap"><h1>Model not found.</h1><a class="button primary" href="air-purifiers.html#models">Browse air purifiers</a></div>';
   }).catch(() => {

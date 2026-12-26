@@ -40,7 +40,6 @@
   };
 
   function setHeading(name, group) {
-    document.title = name + ' | Coway Sales';
     if (group) {
       const nav = document.querySelector('#range-nav');
       nav.href = categoryUrl(group);
@@ -123,12 +122,14 @@
     const id = q.get('model');
     const entry = Object.entries(data).find(([, models]) => models.some(m => m.id === id));
     if (!entry) {
+      missingModel();
       root.innerHTML = '<section class="wrap section-pad"><h1>Model not found.</h1><a href="product-range.html">Browse the product range</a></section>';
       return;
     }
     const [group, models] = entry;
     const m = models.find(model => model.id === id);
     setHeading(m.name, group);
+    setProductMetadata(m, '', m.intro);
     const picture = (role, label, card = false) => img(m.photos[role], alt(m, label),
       'loading="lazy" width="960" height="540"' + (card ? ' data-card-photo="cover"' : ''));
     const gallery = [['product','Product view'],['angle','Gallery detail'],

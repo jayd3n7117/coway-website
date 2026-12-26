@@ -10,6 +10,30 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 class HomepageHeroTests(unittest.TestCase):
+    def test_large_cutouts_stay_in_the_slide_frame(self):
+        carousel = re.search(r"#coway-product-slider \.carousel\s*\{([^}]+)\}", HTML).group(1)
+        self.assertIn("overflow: clip;", carousel, "Focusing the dots must not scroll the product out of its frame")
+        rule = re.search(r"#coway-product-slider \.slide img\s*\{([^}]+)\}", HTML).group(1)
+        self.assertIn("min-width: 0;", rule)
+        self.assertIn("min-height: 0;", rule)
+        self.assertIn("object-fit: contain;", rule)
+
+    def test_homepage_product_icons_are_transparent_pngs(self):
+        hero = HTML.split('<section id="coway-product-slider"', 1)[1].split('</section>', 1)[0]
+        grid = HTML.split('<section id="coway-category-showcase"', 1)[1].split('</section>', 1)[0]
+        slides = dict(re.findall(r'<div class="slide ([^"]+)" data-name="[^"]+"><img src="([^"]+)"', hero))
+        tiles = re.findall(r'<img class="product-art" src="([^"]+)"', grid)
+        self.assertEqual((len(slides), len(tiles)), (8, 10))
+        manifest = json.loads(re.search(r"const featuredProducts = (\{[^;]+\});", hero).group(1))
+        for key, values in manifest.items():
+            self.assertEqual(Path(values[2]).suffix, ".png")
+            self.assertTrue(slides[key] == values[2], f"{key} must use the same image before and after loading")
+        for image in [*slides.values(), *tiles]:
+            self.assertTrue(image.endswith(".png"), "Use PNG cutouts in the homepage grid and carousel")
+            header = (ROOT / image).read_bytes()[:26]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(header[25], 6, image + " must have an alpha channel")
+
     def test_every_hero_slide_maps_to_an_existing_product_and_image(self):
         manifest = re.search(r"const featuredProducts = (\{[^;]+\});", HTML)
         self.assertIsNotNone(manifest, "Each hero slide needs a product-detail destination")
