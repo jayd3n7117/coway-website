@@ -181,7 +181,7 @@
     location.replace(Object.hasOwn(links, legacy) ? categoryUrl(legacy) + location.hash : './#coway-category-showcase');
     return;
   }
-  fetch('product-range.json?v=3').then(r => {
+  fetch('product-range.json?v=4').then(r => {
     if (!r.ok) throw Error('Unavailable');
     return r.json();
   }).then(data => root.dataset.range === 'detail' ? renderModel(data) : renderCatalogue(data))

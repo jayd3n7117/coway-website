@@ -20,6 +20,40 @@
 .range-page #offers { scroll-margin-top: 74px; }
 .range-page .spec-sheet { min-width: 0; }
 .range-page .range-spec-value { overflow-wrap: anywhere; }
+
+/* The transparent portrait files have different margins around each chair.
+   Fit the visible product, leaving the original photos and room shots intact. */
+.range-page img[src$="/mine/product.webp"],
+.range-page img[src$="/massagechair/product.webp"] { --chair-scale: 1.54; }
+.range-page img[src$="/senno/product.webp"] { --chair-scale: 2.04; }
+.range-page img[src$="/sennoplus/product.webp"] { --chair-scale: 1.96; }
+.range-page img[src$="/massagebed/product.webp"] { --chair-scale: 1.52; --bed-offset: -6%; }
+.range-page [data-category="massage"] .model-media {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: clamp(268px, 22vw, 330px);
+  padding: 20px 14px;
+  overflow: hidden;
+}
+.range-page [data-category="massage"] .model-media img,
+.range-page .compare-pair img {
+  transform: scale(var(--chair-scale, 1)) translateY(var(--bed-offset, 0));
+  pointer-events: none;
+}
+.range-page [data-category="massage"] .range-hero-photo img {
+  height: 100%; min-height: 0; border-radius: 0; pointer-events: none;
+  transform: translateY(var(--bed-offset, 0));
+}
+.range-page [data-category="massage"] .range-hero-photo img[src$="/massagebed/product.webp"],
+.range-page [data-category="massage"] .range-hero-photo img[src$="/mine/product.webp"] {
+  transform: scale(1.03) translateY(var(--bed-offset, 0));
+}
+.range-page [data-category="massage"] .range-hero-photo { grid-template-rows: minmax(0, 1fr); }
+@media (min-width:480px) and (max-width:767px) {
+  .range-page [data-category="massage"] .model-media { height: 218px; padding: 16px 10px; }
+}
+@media (max-width:479px) {
+  .range-page [data-category="massage"] .model-media { height: clamp(258px, 76vw, 318px); }
+}
 @media(max-width: 767px) {
   .range-collection .collection-hero-inner { min-height: 0; }
   .range-hero-visual { height: clamp(165px, 54vw, 270px); }

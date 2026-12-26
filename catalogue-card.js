@@ -18,7 +18,7 @@
       + '<p class="model-terms">*' + (plan ? escape(plan) + '. ' : '')
       + 'Confirm eligible plans, the promotional period and the monthly rate after the offer.</p>'
       + '<div class="model-actions"><a class="button primary" href="' + route + '" aria-label="View ' + n + ' details">View details <span aria-hidden="true">↗</span></a>'
-      + '<a class="advice-link" href="' + escape(advice) + '" aria-label="Get advice on ' + n + '"><img src="assets/whatsapp.svg" alt="" width="18" height="18">Get advice</a></div>'
+      + '<a class="advice-link" href="' + escape(advice) + '" aria-label="Get advice on ' + n + '">Get advice</a></div>'
       + '<a class="model-offers-link" href="' + escape(offers ?? detail + '#offers') + '" aria-label="View 2 offers for ' + n + '">View 2 offers</a></div></article>';
   };
 })();
