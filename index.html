@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://coway-website.pages.dev/">
   <script src="theme.js?v=products-2"></script>
   <link rel="stylesheet" href="theme.css?v=products-2">
+  <link rel="stylesheet" href="planner.css?v=1">
   <style id="responsive-foundation">
     html,
     body {
@@ -103,121 +104,11 @@
       padding-top: 48px;
     }
 
-    #coway-combined-homepage .agent-footer {
-      position: relative;
-      color: #f5fbff;
-      background:
-        radial-gradient(circle at 82% 0%, rgba(0, 169, 232, .16), transparent 34%),
-        linear-gradient(145deg, #06141f 0%, #081d2b 56%, #092536 100%);
-      border-top: 1px solid rgba(255, 255, 255, .08);
-    }
-
-    #coway-combined-homepage .agent-footer-inner {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 68px 0 28px;
-    }
-
-    #coway-combined-homepage .agent-footer-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 56px;
-      align-items: end;
-      padding-bottom: 44px;
-    }
-
-    #coway-combined-homepage .agent-footer-kicker {
-      margin: 0 0 12px;
-      color: #69d3f7;
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    #coway-combined-homepage .agent-footer h2 {
-      max-width: 720px;
-      margin: 0;
-      color: #fff;
-      font-size: clamp(36px, 5vw, 66px);
-      font-weight: 720;
-      letter-spacing: -.055em;
-      line-height: .98;
-      text-wrap: balance;
-    }
-
-    #coway-combined-homepage .agent-footer-intro {
-      max-width: 620px;
-      margin: 20px 0 0;
-      color: #abc1cf;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    #coway-combined-homepage .agent-footer-contact {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    #coway-combined-homepage .footer-whatsapp {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 22px;
-      border-radius: 999px;
-      color: #fff;
-      background: #008fd1;
-      box-shadow: 0 14px 34px rgba(0, 143, 209, .25);
-      font-size: 15px;
-      font-weight: 750;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-    }
-
-    #coway-combined-homepage .footer-whatsapp:hover {
-      transform: translateY(-2px);
-      background: #00a2e2;
-      box-shadow: 0 18px 40px rgba(0, 143, 209, .32);
-    }
-
-    #coway-combined-homepage .footer-whatsapp:focus-visible {
-      outline: 3px solid #9be4ff;
-      outline-offset: 4px;
-    }
-
-    #coway-combined-homepage .agent-footer-legal {
-      display: flex;
-      justify-content: space-between;
-      gap: 36px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, .1);
-    }
-
-    #coway-combined-homepage .agent-disclaimer,
-    #coway-combined-homepage .agent-copyright {
-      margin: 0;
-      color: #829baa;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-
-    #coway-combined-homepage .agent-disclaimer { max-width: 790px; }
-    #coway-combined-homepage .agent-copyright { white-space: nowrap; }
 
     @media (max-width: 740px) {
       #coway-combined-homepage #coway-brand-trust { padding-top: 42px; padding-bottom: 26px; }
       #coway-combined-homepage #coway-category-showcase { padding-top: 30px; padding-bottom: 8px; }
       #coway-combined-homepage #coway-lifestyle-slider { padding-top: 38px; }
-      #coway-combined-homepage .agent-footer-inner { width: min(100% - 32px, 1120px); padding-top: 52px; }
-      #coway-combined-homepage .agent-footer-main { grid-template-columns: 1fr; gap: 28px; padding-bottom: 36px; }
-      #coway-combined-homepage .agent-footer h2 { font-size: clamp(38px, 12vw, 54px); }
-      #coway-combined-homepage .agent-footer-intro { margin-top: 16px; font-size: 15px; }
-      #coway-combined-homepage .agent-footer-legal { flex-direction: column; gap: 14px; }
-      #coway-combined-homepage .agent-copyright { white-space: normal; }
     }
   </style>
 <section id="coway-product-slider" aria-label="Coway sliding product hero concept">
@@ -257,7 +148,7 @@
     #coway-product-slider .slider-nav {
       position: relative;
       z-index: 30;
-      width: min(1240px, calc(100% - 48px));
+      width: 94%;
       height: 70px;
       margin: 0 auto;
       display: flex;
@@ -633,7 +524,7 @@
   </style>
 
   <div class="slider-nav">
-    <div class="slider-wordmark" aria-label="Coway">coway</div>
+    <a class="planner-brand" href="./" aria-label="Coway sales homepage"><span class="slider-wordmark">coway</span><span class="planner-lockup">Coway Health Planner<small>KOAY CHIN HEAN <b>·</b> HP71056</small></span></a>
     <div class="slider-links">
       <nav class="slider-section-links" aria-label="Main navigation">
         <a href="#coway-category-showcase">Products</a>
@@ -2228,21 +2119,24 @@
   </script>
 </section>
 
-<footer id="authorized-agent" class="agent-footer" aria-labelledby="agent-footer-title">
-  <div class="agent-footer-inner">
-    <div class="agent-footer-main">
-      <div>
-        <p class="agent-footer-kicker">Coway authorized sales agent</p>
-        <h2 id="agent-footer-title">A healthier home starts with one conversation.</h2>
-        <p class="agent-footer-intro">Ask about products, current promotions, installation, rental plans and the right Coway solution for your home.</p>
+<footer class="collection-footer wrap" id="authorized-agent" aria-labelledby="planner-title">
+  <div class="planner-inner">
+    <div class="planner-main">
+      <div class="planner-intro">
+        <p class="planner-label">Get advice</p>
+        <h2 id="planner-title">Ready to choose<br>your <span>Coway?</span></h2>
+        <p class="planner-copy">Compare models, check rental plans or ask about installation for your home.</p>
+        <a class="planner-chat" href="https://wa.me/601125375633?text=Hi%2C%20I%27d%20like%20help%20choosing%20a%20Coway%20product." target="_blank" rel="noopener noreferrer">WhatsApp a Health Planner</a>
       </div>
-      <div class="agent-footer-contact">
-        <a class="footer-whatsapp sales-cta" href="https://wa.me/601125375633?text=Hi%2C%20I%27m%20interested%20in%20Coway%20products.%20Please%20assist%20me." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-      </div>
+      <dl class="planner-info">
+        <div><dt>Operated by</dt><dd>KOAY CHIN HEAN</dd></div>
+        <div><dt>Coway Health Planner ID</dt><dd>HP71056</dd></div>
+        <div><dt>General support</dt><dd><a class="planner-phone" href="tel:+601125375633">+60 11-2537 5633</a></dd></div>
+      </dl>
     </div>
-    <div class="agent-footer-legal">
-      <p class="agent-disclaimer">Independent sales website operated by an authorized Coway sales agent. We represent Coway products for sales and customer enquiries. Coway and related product names, logos and trademarks belong to Coway. This is not Coway's corporate website.</p>
-      <p class="agent-copyright">&copy; 2026 Coway Authorized Sales Agent</p>
+    <div class="planner-legal">
+      <p>Independent sales website operated by an authorized Coway sales agent. This is not Coway Malaysia’s corporate website. Trademarks and product images belong to their respective owners.</p>
+      <small>&copy; 2026 Coway Authorized Sales Agent</small>
     </div>
   </div>
 </footer>
