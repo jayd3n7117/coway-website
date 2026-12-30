@@ -23,6 +23,8 @@
   <url><loc>https://coway-website.pages.dev/air-model?model=lombok-3</loc></url>
   <url><loc>https://coway-website.pages.dev/outdoor-filters</loc></url>
   <url><loc>https://coway-website.pages.dev/air-conditioners</loc></url>
+  <url><loc>https://coway-website.pages.dev/product-range-model?model=xseries</loc></url>
+  <url><loc>https://coway-website.pages.dev/product-range-model?model=zseries</loc></url>
   <url><loc>https://coway-website.pages.dev/product-range-model?model=pseries</loc></url>
   <url><loc>https://coway-website.pages.dev/product-range-model?model=fseries</loc></url>
   <url><loc>https://coway-website.pages.dev/mattresses</loc></url>
@@ -50,4 +52,5 @@
   <url><loc>https://coway-website.pages.dev/product-range-model?model=flowletplus</loc></url>
   <url><loc>https://coway-website.pages.dev/product-range-model?model=flowlet</loc></url>
   <url><loc>https://coway-website.pages.dev/buying-guide</loc></url>
+  <url><loc>https://coway-website.pages.dev/air-conditioner-guide</loc></url>
 </urlset>

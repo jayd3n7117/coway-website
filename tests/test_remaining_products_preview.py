@@ -20,13 +20,13 @@ class RemainingProductsPreviewTests(unittest.TestCase):
         self.assertIn('aria-label="Filter models"', js)
         self.assertIn("location.replace", js)
 
-    def test_all_20_current_listings_have_detail_specs_and_distinct_local_images(self):
+    def test_all_22_current_listings_have_detail_specs_and_distinct_local_images(self):
         path = ROOT / "product-range.json"
         self.assertTrue(path.is_file(), "The remaining product catalogue is missing")
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual({group: len(items) for group, items in data.items()}, {
             "dehumidifiers": 1, "mattresses": 4, "massage": 6, "bidets": 2,
-            "air-conditioners": 2, "laundry": 3, "refrigerators": 2,
+            "air-conditioners": 4, "laundry": 3, "refrigerators": 2,
         })
         ids = set()
         for items in data.values():
@@ -45,6 +45,32 @@ class RemainingProductsPreviewTests(unittest.TestCase):
         self.assertIn("AD-2325C", dehumidifier["sku"])
         self.assertIn("39.1 L/day at 30 °C and 80% RH", str(dehumidifier["specs"]))
         self.assertIn("23.4 L/day at 27 °C and 60% RH", str(dehumidifier["specs"]))
+
+    def test_cooling_launch_links_images_and_plan_disclosures(self):
+        read = lambda name: (ROOT / name).read_text(encoding="utf-8")
+        models = json.loads(read('product-range.json'))['air-conditioners']
+        self.assertEqual([item['id'] for item in models], ['xseries', 'zseries', 'pseries', 'fseries'])
+        for item in models[:2]:
+            link = 'product-range-model.html?model=' + item['id']
+            for page in ['air-conditioners.html', 'air-conditioner-guide.html']:
+                self.assertIn('href="' + link + '"', read(page))
+            self.assertEqual(len(set(item['photoSources'].values())), 7)
+            self.assertTrue(all(src.startswith('https://www.coway.com.my/') for src in item['photoSources'].values()))
+            self.assertEqual(item['price'][0], 'RM89/month')
+            self.assertIn('7-year', item['price'][1])
+            self.assertIn('RM89 / RM99 / RM119 / RM129', dict(item['specs']).values())
+            self.assertIn('RM109 / RM119 / RM139 / RM149', dict(item['specs']).values())
+        home = read("index.html")
+        self.assertNotIn('id="coway-latest"', home)
+        stories = home.split('id="coway-brand-trust"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(stories.count('class="trust-panel '), 4)
+        self.assertEqual(stories.count('aria-controls="trust-track"'), 2)
+        for topic in ('tests', 'homes', 'lab', 'service'):
+            self.assertIn('class="trust-panel ' + topic + '"', stories)
+        self.assertNotIn('model=xseries', stories)
+        self.assertIn('air-conditioner-guide.html', read('product-range.js'))
+        self.assertIn('air-conditioner-guide.html', read("buying-guide.html"))
+        self.assertIn('id="coway-brand-trust"', read("index.html"))
 
     def test_detail_uses_shared_offer_cards_without_an_official_site_link(self):
         html = ROOT / "product-range-model.html"

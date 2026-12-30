@@ -20,8 +20,8 @@ class PublicSearch(unittest.TestCase):
         urls = [loc.text for loc in ElementTree.fromstring(read("sitemap.xml")).findall(".//{*}loc")]
         site = urls[0]
         self.assertIn("Sitemap: " + site + "sitemap.xml", read("robots.txt"))
-        self.assertEqual(sorted(urls), sorted([site] + [site + p.replace(".html", "") for p in paths + models + ["buying-guide.html"]]))
-        for page in ["index.html", "buying-guide.html", *paths, *set(p.split("?")[0] for p in models)]:
+        self.assertEqual(sorted(urls), sorted([site] + [site + p.replace(".html", "") for p in paths + models + ["buying-guide.html", "air-conditioner-guide.html"]]))
+        for page in ["index.html", "buying-guide.html", "air-conditioner-guide.html", *paths, *set(p.split("?")[0] for p in models)]:
             html = read(page)
             self.assertFalse("noindex" in html, page)
             if page not in ("model.html", "air-model.html", "product-range-model.html"):
