@@ -54,10 +54,12 @@
   font-size:clamp(15px,1vw,20px); font-weight:670; line-height:1.4;
 }
 #latest-updates a span {font:500 23px/1 Arial,sans-serif}
-#more-guides {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw; margin-top:clamp(24px,2.6vw,58px)}
+#more-guides {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,2vw,42px) 4vw; margin-top:clamp(24px,2.6vw,58px)}
+#more-guides a:nth-child(n+3) {border-top:1px solid var(--rule);padding-top:clamp(22px,2vw,42px)}
 #more-guides a {display:grid;grid-template-columns:26% 1fr auto;align-items:center;gap:clamp(14px,1.5vw,34px)}
 #more-guides img {display:block; width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;border-radius:14px;}
 #more-guides h3 {font-size:clamp(20px,1.64vw,38px);line-height:1.15;letter-spacing:-.035em;margin-top:7px;text-wrap:balance}
+#more-guides a p {color:var(--ink-news);font-size:clamp(14px,1vw,20px);line-height:1.38;margin-top:7px;opacity:.85}
 #more-guides a span {color:var(--sea)}
 #more-guides a:hover h3 {color:var(--sea)}
 @media(max-width:900px) {
