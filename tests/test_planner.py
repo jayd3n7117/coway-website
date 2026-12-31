@@ -23,7 +23,7 @@ class PlannerTests(unittest.TestCase):
                 self.assertEqual(footer.count('href="tel:+601125375633"'), 1)
                 self.assertEqual(footer.count('href="https://wa.me/601125375633'), 1)
                 self.assertIn('+60 11-2537 5633', footer)
-                self.assertNotIn('SSM', footer)
+                self.assertIn('SSM registration number', footer)
                 self.assertIn('id="authorized-agent"', footer)
                 self.assertIn('href="planner.css', html)
                 self.assertIn('HP71056', html.split('</header>', 1)[0].split('<footer', 1)[0])

@@ -1,0 +1,122 @@
+/* The product tabs stick immediately below the main navigation. */
+html { --site-bar: 84px; scroll-padding-top: calc(var(--site-bar) + 12px); }
+body .site-header {
+  position: sticky; top: 6px; z-index: 45;
+  height: 72px; min-height: 0; padding-block: 0;
+}
+body .product-nav { top: var(--site-bar); }
+html:has(.product-nav) { scroll-padding-top: calc(var(--site-bar) + 74px); }
+
+/* Keep space in the hero once the bar is pinned to the viewport. */
+#coway-combined-homepage #coway-product-slider { z-index: 22; padding-top: 80px; }
+#coway-combined-homepage #coway-product-slider .slider-nav {
+  position: fixed; inset: 0 0 auto; z-index: 45;
+  margin: 8px auto 0;
+  background-color: rgb(5 30 46 / .95);
+}
+#coway-combined-homepage #coway-product-slider .slider-nav .slider-section-links { gap:clamp(13px,1.6vw,34px); }
+.site-menu-toggle, #site-shortcuts[hidden] { display:none; }
+body .quick-whatsapp {
+  position:fixed; z-index:32;
+  bottom:calc(22px + env(safe-area-inset-bottom)); right:calc(24px + env(safe-area-inset-right));
+  display:grid; place-items:center; width:58px; height:58px;
+  background:#09834a; border-radius:50%; border:2px solid #fff;
+  box-shadow:0 5px 18px #05263e3b;
+}
+.quick-whatsapp::before {
+  content:""; width:58%; height:58%; background:#fff;
+  mask:url("assets/whatsapp.svg") center / contain no-repeat;
+}
+body .quick-whatsapp[hidden],body:has(dialog[open]) .quick-whatsapp { display:none; }
+body:has(.compare-tray:not([hidden])) .quick-whatsapp { bottom:calc(102px + env(safe-area-inset-bottom)) }
+body :is(.quick-whatsapp,.site-menu-toggle,#site-shortcuts a):focus-visible {outline:3px solid #009cde; outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .quick-whatsapp {transition:transform .2s ease}
+  .quick-whatsapp:hover {transform:translateY(-3px)}
+}
+@media(max-width:900px) {
+  html { --site-bar:60px }
+  body header.site-header, body.catalogue-page header.site-header, #coway-combined-homepage #coway-product-slider .slider-nav {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap;
+    width:100%; max-width:none; top:0; height:var(--site-bar); min-height:var(--site-bar);
+    padding:0 clamp(10px,4vw,32px); margin:0; gap:6px;
+    border-radius:0; border-width:0 0 1px; box-sizing:border-box;
+  }
+  #coway-combined-homepage #coway-product-slider { padding-top:var(--site-bar) }
+  #coway-product-slider .slider-nav .slider-links,
+  #coway-product-slider .slider-nav .slider-controls,
+  body .site-header > nav:not(#site-shortcuts),
+  #coway-combined-homepage #coway-product-slider .slider-nav .slider-section-links {
+    display:contents;
+  }
+  body .site-header > nav:not(#site-shortcuts) > a,
+  #coway-product-slider .slider-nav .slider-links a.slider-offer,
+  #coway-product-slider .slider-nav .slider-section-links > a {display:none}
+  body .site-header .brand, #coway-product-slider .slider-nav .planner-brand { margin-right:auto; flex:none }
+  body .site-header .brand,#coway-product-slider .slider-nav .slider-wordmark {
+    font-size:clamp(23px,6.8vw,30px); letter-spacing:-.055em; line-height:1;
+  }
+  body .site-header nav .product-picker,#coway-product-slider .slider-nav nav .product-picker { font-size:14px; font-weight:600 }
+  body .site-header nav .product-picker summary,#coway-product-slider .slider-nav nav .product-picker summary { min-height:44px;padding:0 6px;gap:7px }
+  body .site-header nav [data-theme-toggle],#coway-product-slider .slider-nav .slider-controls [data-theme-toggle] {
+    width:44px; height:44px; font-size:0; padding:0; border:0; background:none; gap:0;
+  }
+  body .site-header nav [data-theme-toggle]::before,#coway-product-slider .slider-nav .slider-controls [data-theme-toggle]::before {
+    content:""; width:18px; height:18px; border-radius:50%; box-shadow:inset -6px -3px currentColor;
+  }
+  body .site-header nav [data-theme-toggle][aria-pressed=true]::before,
+  #coway-product-slider .slider-nav .slider-controls [data-theme-toggle][aria-pressed=true]::before {
+    content:"☀";font:22px/1 Arial; width:auto; height:auto; box-shadow:none;
+  }
+  .site-menu-toggle {
+    display:grid; place-items:center; flex:none; width:44px; height:44px;
+    background:none; border:0; padding:0; color:inherit; cursor:pointer;
+  }
+  .site-menu-toggle::before {content:"";width:20px;height:6px;border-block:2px solid currentColor}
+  .site-menu-toggle[aria-expanded=true]::before { content:"×";border:0;width:auto;height:auto;font:30px/1 Arial }
+  body #site-shortcuts:not([hidden]) {
+    position:absolute; top:calc(100% + 6px); right:12px; z-index:5; display:grid;
+    width:min(310px,calc(100% - 24px));box-sizing:border-box; max-height:calc(100dvh - 86px); overflow:auto;
+    margin:0; gap:0; padding:8px 18px; border:1px solid var(--rim);
+    background:var(--paper,#fff); color:var(--ink,#102837); border-radius:18px;
+    box-shadow:0 14px 34px -14px #05263e66;
+  }
+  #coway-product-slider #site-shortcuts:not([hidden]) {background:#092536;color:#f5fbff}
+  body #site-shortcuts a {display:flex;align-items:center;min-height:46px;text-decoration:none;color:inherit;font:600 16px/1.25 Inter,sans-serif}
+  #site-shortcuts a+a { border-top:1px solid #7bb0cb44 }
+  #site-shortcuts a:last-child {color:var(--control-blue,#0071bf)}
+  #coway-product-slider #site-shortcuts a:last-child {color:#88e3ff}
+  body .quick-whatsapp {width:50px;height:50px;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  body:has(.product-picker[open],.site-menu-toggle[aria-expanded=true]) .quick-whatsapp {display:none}
+  body .guide h1,body .product-heading h1,body .collection-copy h1 {
+    font-size:clamp(32px,9vw,52px);letter-spacing:-.045em;line-height:1.08;text-wrap:balance;
+  }
+  #coway-combined-homepage #coway-product-slider h1 {line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+  #coway-combined-homepage #coway-product-slider .slider-copy {
+    width:100%; padding-inline:clamp(20px,6vw,42px); text-align:left; margin-inline:auto;
+  }
+  #coway-combined-homepage #coway-product-slider .slider-sub {
+    max-width:40ch; margin:14px 0 0; font-size:clamp(15px,4.2vw,18px); text-wrap:pretty;
+  }
+  #coway-combined-homepage #coway-product-slider .slider-actions {
+    display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin:18px 0 0;
+  }
+  #coway-combined-homepage #coway-product-slider .slider-actions :is(.slider-primary,.slider-secondary) {
+    min-height:44px; width:auto; font-size:14px; padding-inline:18px;
+  }
+  #coway-combined-homepage #coway-product-slider .slider-actions .slider-secondary {
+    border:0; padding-inline:0; background:none; box-shadow:none; backdrop-filter:none; color:#8de0ff;
+  }
+  #coway-product-slider .slider-actions .slider-secondary::after {content:"↗";margin-left:8px}
+  .guide h1, .product-heading h1, .collection-copy h1 { overflow-wrap:anywhere; }
+  body:has(.compare-tray:not([hidden])) .quick-whatsapp {bottom:calc(110px + env(safe-area-inset-bottom))}
+  #authorized-agent .planner-legal {padding-bottom:66px}
+}
+@media(max-width:380px) {
+  body .site-header, #coway-combined-homepage #coway-product-slider .slider-nav { gap:2px;padding-inline:10px }
+  body .site-header nav .product-picker,#coway-product-slider .slider-nav nav .product-picker { font-size:13px }
+}
+@media(max-height:480px) {
+  body .product-nav {position:static}
+  html:has(.product-nav) {scroll-padding-top:calc(var(--site-bar) + 10px)}
+}
