@@ -1,0 +1,92 @@
+#latest-updates {
+  --sea: #006eb9;
+  --ink-news: #0b2639;
+  --rule: #c2d8e5;
+  --page-edge: clamp(16px,4vw,124px);
+  background: #edf6fa;
+  color: var(--ink-news);
+  padding: clamp(54px,6vw,112px) var(--page-edge);
+  font: 400 16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+[data-theme=dark] #latest-updates {
+  --sea:#69d7ff;
+  --ink-news:#f0f9ff;
+  --rule:#315267;
+  background:var(--canvas);
+}
+#latest-updates :is(h2,h3,p) { margin:0; font-family:inherit; color:inherit; }
+#latest-updates a { color:inherit; text-decoration:none; }
+#latest-updates a:focus-visible { outline:3px solid #12baf4; outline-offset:4px; }
+.updates-header { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:clamp(20px,2vw,42px); }
+#latest-updates h2 { font-size:clamp(36px,4vw,84px); line-height:1.07; letter-spacing:-.052em; font-weight:720; }
+.updates-header h2 span {color:var(--sea)}
+.updates-header nav {display:flex; gap:clamp(16px,2vw,32px); font-weight:600; font-size:clamp(14px,1.12vw,21px)}
+.updates-header a {display:flex; min-height:44px; align-items:center}
+.updates-header a:hover {color:var(--sea);text-decoration:underline;text-underline-offset:6px}
+#featured-update {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:end;
+  overflow:hidden;
+  min-height:clamp(485px,52vw,960px);
+  border-radius:clamp(22px,2.2vw,48px);
+  background:#05192c;
+  color:#fff;
+}
+#featured-update img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% top; z-index:-2;
+}
+#featured-update::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#021424f5,#051e32bc 32%,transparent 74%),linear-gradient(0deg,#02182c69,transparent 54%);
+}
+#featured-update .update-copy {padding:clamp(30px,4vw,100px); max-width:62%;}
+#latest-updates small {display:block; font-size:clamp(11px,.88vw,18px); font-weight:700;letter-spacing:.115em;text-transform:uppercase;color:var(--sea)}
+#featured-update small {color:#83e3ff;}
+#featured-update h3 {font-size:clamp(44px,4.9vw,114px);line-height:1.01;font-weight:730;letter-spacing:-.056em;margin:16px 0;}
+#featured-update p {max-width:39ch;line-height:1.45;font-size:clamp(17px,1.35vw,28px);color:#e1eef7;text-wrap:pretty}
+#featured-update a {
+  display:inline-flex; gap:18px; align-items:center;
+  margin-top:clamp(22px,2vw,42px); padding:13px 21px;
+  background:#f3fbff; color:#052e4d; border-radius:100px;
+  font-size:clamp(15px,1vw,20px); font-weight:670; line-height:1.4;
+}
+#latest-updates a span {font:500 23px/1 Arial,sans-serif}
+#more-guides {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw; margin-top:clamp(24px,2.6vw,58px)}
+#more-guides a {display:grid;grid-template-columns:26% 1fr auto;align-items:center;gap:clamp(14px,1.5vw,34px)}
+#more-guides img {display:block; width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;border-radius:14px;}
+#more-guides h3 {font-size:clamp(20px,1.64vw,38px);line-height:1.15;letter-spacing:-.035em;margin-top:7px;text-wrap:balance}
+#more-guides a span {color:var(--sea)}
+#more-guides a:hover h3 {color:var(--sea)}
+@media(max-width:900px) {
+  #more-guides {grid-template-columns:1fr;gap:20px}
+  #more-guides a {grid-template-columns:min(24vw,150px) 1fr auto}
+  #more-guides img {aspect-ratio:1.22}
+  #featured-update .update-copy {max-width:74%}
+}
+@media(max-width:650px) {
+  .updates-header {gap:4px;margin-bottom:12px}
+  #featured-update {min-height:0; padding-top:60%}
+  #featured-update .update-copy {padding:20px clamp(19px,5vw,32px) 30px; max-width:100%}
+  #featured-update img {height:auto;aspect-ratio:1.45;object-position:65% top;mask-image:linear-gradient(#000 60%,transparent)}
+  #featured-update::before {display:none}
+  #featured-update h3 {font-size:clamp(31px,8.5vw,46px);margin:12px 0;}
+  #featured-update p {font-size:16px}
+  #more-guides h3 {font-size:clamp(17px,4.6vw,21px)}
+  #more-guides img {aspect-ratio:1}
+  #more-guides a {gap:12px;}
+  #latest-updates small {font-size:10.5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #latest-updates a span {transition:transform .3s ease}
+  #latest-updates a:is(:hover,:focus-visible) span {transform:translate(3px,-3px)}
+  @supports (animation-timeline:view()) {
+    #featured-update {view-timeline:--story block}
+    #featured-update img {transform-origin:65% 14%;animation:story-lens linear both;animation-timeline:--story;animation-range:entry 0% cover 52%}
+    #featured-update .update-copy {animation:story-rise linear both;animation-timeline:--story;animation-range:entry 5% entry 62%}
+  }
+}
+@keyframes story-lens {from {transform:scale(1.14)} to {transform:scale(1)}}
+@keyframes story-rise {from {transform:translateY(30px);opacity:.4} to {transform:none;opacity:1}}
